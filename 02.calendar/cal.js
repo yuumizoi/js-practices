@@ -22,6 +22,18 @@ function main() {
 
   console.log(`1日の曜日番号: ${firstDayOfWeek}`);
   console.log(`今月の末日: ${lastDay}日`);
+  console.log(`      ${month}月 ${year}`);
+  console.log('日 月 火 水 木 金 土');
+  process.stdout.write('   '.repeat(firstDayOfWeek));
+  for (let day = 1; day <= lastDay; day++) {
+    const dateStr = day.toString().padStart(2, ' ');
+    process.stdout.write(`${dateStr} `);
+    const currentDayOfWeek = new Date(year, month - 1, day).getDay();
+    if (currentDayOfWeek === 6) {
+      console.log('');
+    }
+  }
+  console.log('\n');
 }
 
 main();
