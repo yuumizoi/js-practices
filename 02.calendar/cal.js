@@ -19,9 +19,9 @@ function main() {
   const lastDay = lastDate.getDate();
 
   console.log(`      ${month}月 ${year}`);
-  console.log('日 月 火 水 木 金 土');
-  process.stdout.write('   '.repeat(firstDayOfWeek));
-  
+  console.log("日 月 火 水 木 金 土");
+  process.stdout.write("   ".repeat(firstDayOfWeek));
+
   for (let day = 1; day <= lastDay; day++) {
     const dateStr = day.toString().padStart(2, " ");
     process.stdout.write(`${dateStr} `);
